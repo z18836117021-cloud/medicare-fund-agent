@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>医保智盾 · 基金监管智能体</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">盾</div>
+        <div><strong>医保智盾</strong><span>基金监管智能体</span></div>
+      </div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="overview"><i>⌂</i>监管总览</button>
+        <button class="nav-item" data-page="audit"><i>✓</i>费用智能审核<span class="badge">24</span></button>
+        <button class="nav-item" data-page="clues"><i>⌁</i>违规线索中心</button>
+        <button class="nav-item" data-page="fraud"><i>◎</i>欺诈智能筛查</button>
+        <button class="nav-item" data-page="drg"><i>▦</i>DRG/DIP监管</button>
+        <button class="nav-item" data-page="monitor"><i>◒</i>动态监测</button>
+        <div class="nav-label">治理与配置</div>
+        <button class="nav-item" data-page="model"><i>◇</i>规则模型中心</button>
+        <button class="nav-item" data-page="cases"><i>□</i>案件处置台<span class="dot"></span></button>
+      </nav>
+      <div class="sidebar-status">
+        <div><span class="pulse"></span>监管引擎运行中</div>
+        <small>今日已扫描 2,486,391 条</small>
+      </div>
+      <div class="profile">
+        <div class="avatar">林</div>
+        <div><strong>林审核员</strong><span>省级监管中心</span></div>
+        <button>•••</button>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <div class="breadcrumb">医保基金监管中心 <span>/</span> <b id="pageTitle">监管总览</b></div>
+        <div class="header-actions">
+          <div class="data-time"><span class="pulse"></span>数据更新于 10:32</div>
+          <button class="icon-button" title="搜索">⌕</button>
+          <button class="icon-button notification" title="通知">♢<span>3</span></button>
+          <button class="primary-button" id="agentToggle"><span class="spark">✦</span> 唤起智盾</button>
+        </div>
+      </header>
+
+      <div class="content page active" id="overview">
+        <section class="hero">
+          <div>
+            <div class="eyebrow">INTELLIGENT SUPERVISION</div>
+            <h1>早上好，林审核员</h1>
+            <p>智盾已完成昨日全量结算数据巡检，发现 <b>7 个高风险线索</b>，建议优先关注“康华医院”异常高编分组。</p>
+          </div>
+          <div class="hero-score">
+            <div class="score-ring"><span>86</span><small>基金健康度</small></div>
+            <div><b>整体平稳</b><span>较上月 ↑ 2.4</span></div>
+          </div>
+        </section>
+
+        <section class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-head"><span class="metric-icon blue">¥</span><span class="trend up">↑ 8.2%</span></div>
+            <p>本月基金支出</p><h2>¥ 12.86<small> 亿</small></h2><footer>预算执行率 <b>72.4%</b></footer>
+          </article>
+          <article class="metric-card">
+            <div class="metric-head"><span class="metric-icon orange">!</span><span class="trend down">↓ 12.5%</span></div>
+            <p>疑似违规金额</p><h2>¥ 3,842<small> 万</small></h2><footer>涉及 <b>127</b> 家机构</footer>
+          </article>
+          <article class="metric-card">
+            <div class="metric-head"><span class="metric-icon red">⌁</span><span class="trend up">↑ 5.7%</span></div>
+            <p>高风险线索</p><h2>47<small> 条</small></h2><footer>今日新增 <b>7</b> 条</footer>
+          </article>
+          <article class="metric-card">
+            <div class="metric-head"><span class="metric-icon green">✓</span><span class="trend neutral">本月</span></div>
+            <p>智能审核拦截</p><h2>1,286<small> 笔</small></h2><footer>避免损失 <b>¥ 692 万</b></footer>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel trend-panel">
+            <div class="panel-head">
+              <div><h3>基金运行与风险趋势</h3><p>近 12 个月基金支出与风险金额变化</p></div>
+              <div class="legend"><span><i class="blue-dot"></i>基金支出</span><span><i class="orange-dot"></i>风险金额</span></div>
+            </div>
+            <div class="chart-wrap">
+              <div class="y-labels"><span>16亿</span><span>12亿</span><span>8亿</span><span>4亿</span><span>0</span></div>
+              <svg class="line-chart" viewBox="0 0 760 240" preserveAspectRatio="none" aria-label="基金风险趋势图">
+                <defs>
+                  <linearGradient id="areaBlue" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#2b6ff7" stop-opacity=".2"/>
+                    <stop offset="100%" stop-color="#2b6ff7" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g class="grid-lines"><line x1="0" y1="18" x2="760" y2="18"/><line x1="0" y1="70" x2="760" y2="70"/><line x1="0" y1="122" x2="760" y2="122"/><line x1="0" y1="174" x2="760" y2="174"/><line x1="0" y1="226" x2="760" y2="226"/></g>
+                <path class="area" d="M0 151 C45 139 68 146 114 131 S183 104 228 112 S297 93 342 97 S411 69 456 78 S526 48 570 64 S640 28 684 43 S732 26 760 31 L760 226 L0 226Z"/>
+                <path class="main-line" d="M0 151 C45 139 68 146 114 131 S183 104 228 112 S297 93 342 97 S411 69 456 78 S526 48 570 64 S640 28 684 43 S732 26 760 31"/>
+                <path class="risk-line" d="M0 194 C45 188 70 200 114 187 S183 180 228 184 S297 172 342 178 S411 158 456 169 S526 146 570 161 S640 132 684 145 S730 123 760 138"/>
+              </svg>
+              <div class="x-labels"><span>7月</span><span>8月</span><span>9月</span><span>10月</span><span>11月</span><span>12月</span><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span></div>
+            </div>
+          </article>
+
+          <article class="panel risk-types">
+            <div class="panel-head"><div><h3>风险类型分布</h3><p>按疑似违规金额统计</p></div><button class="text-button">查看详情 →</button></div>
+            <div class="donut-row">
+              <div class="donut"><div><b>3,842</b><span>万元</span></div></div>
+              <div class="risk-legend">
+                <div><i style="background:#2b6ff7"></i><span>过度诊疗</span><b>32.6%</b></div>
+                <div><i style="background:#ff9f43"></i><span>分解住院</span><b>24.8%</b></div>
+                <div><i style="background:#8b5cf6"></i><span>高靠分组</span><b>18.7%</b></div>
+                <div><i style="background:#20b486"></i><span>重复收费</span><b>13.2%</b></div>
+                <div><i style="background:#dfe5ee"></i><span>其他风险</span><b>10.7%</b></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="panel alerts">
+            <div class="panel-head"><div><h3>重点风险预警</h3><p>智能体综合研判后建议优先处置</p></div><button class="text-button" data-jump="clues">全部线索 →</button></div>
+            <div class="alert-list" id="alertList"></div>
+          </article>
+          <article class="panel radar-panel">
+            <div class="panel-head"><div><h3>区域风险雷达</h3><p>各统筹区综合风险指数</p></div><span class="tag">实时</span></div>
+            <div class="radar-content">
+              <svg viewBox="0 0 260 230" class="radar">
+                <g fill="none" stroke="#dfe5ee"><polygon points="130,15 230,78 193,195 67,195 30,78"/><polygon points="130,48 198,91 173,171 87,171 62,91"/><polygon points="130,81 166,104 153,147 107,147 94,104"/></g>
+                <g stroke="#edf1f6"><line x1="130" y1="115" x2="130" y2="15"/><line x1="130" y1="115" x2="230" y2="78"/><line x1="130" y1="115" x2="193" y2="195"/><line x1="130" y1="115" x2="67" y2="195"/><line x1="130" y1="115" x2="30" y2="78"/></g>
+                <polygon points="130,34 212,84 171,167 86,171 47,84" fill="#2b6ff7" fill-opacity=".16" stroke="#2b6ff7" stroke-width="2"/>
+                <g fill="#2b6ff7"><circle cx="130" cy="34" r="4"/><circle cx="212" cy="84" r="4"/><circle cx="171" cy="167" r="4"/><circle cx="86" cy="171" r="4"/><circle cx="47" cy="84" r="4"/></g>
+                <g class="radar-labels"><text x="130" y="9">东城区</text><text x="236" y="80">西城区</text><text x="201" y="208">南城区</text><text x="59" y="208">北城区</text><text x="2" y="80">高新区</text></g>
+              </svg>
+              <div class="radar-summary"><span>最高风险区域</span><b>西城区 · 82.4</b><p>主要风险：骨科耗材异常、低标入院、高靠分组</p><button class="secondary-button">查看区域画像</button></div>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <div class="content page" id="genericPage">
+        <div class="page-heading"><div><h1 id="genericTitle">费用智能审核</h1><p id="genericSubtitle">融合规则、知识图谱与异常检测，实时识别不合理费用。</p></div><button class="primary-button" id="runScan">启动专项扫描</button></div>
+        <section class="metric-grid compact" id="moduleMetrics"></section>
+        <section class="panel workspace-panel">
+          <div class="panel-head">
+            <div><h3 id="tableTitle">待审核任务</h3><p id="tableSubtitle">按综合风险分从高到低排列</p></div>
+            <div class="filters"><button class="filter active">全部</button><button class="filter">高风险</button><button class="filter">处理中</button><button class="icon-button">⌕</button></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>对象 / 单号</th><th>风险类型</th><th>涉及金额</th><th>智能体判定</th><th>风险分</th><th>状态</th><th></th></tr></thead>
+              <tbody id="moduleTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="agent-panel" id="agentPanel">
+      <div class="agent-header">
+        <div class="agent-orb">✦</div>
+        <div><strong>智盾监管智能体</strong><span><i class="pulse"></i>在线 · 已接入 12 个数据源</span></div>
+        <button id="closeAgent">×</button>
+      </div>
+      <div class="agent-context"><span>当前场景</span><b id="agentContext">监管总览</b><button>切换</button></div>
+      <div class="chat" id="chat">
+        <div class="message ai">
+          <div class="mini-orb">✦</div>
+          <div class="bubble">早上好，我已完成昨日基金数据巡检。<br><br>发现 <b>7 条高风险线索</b>，其中康华医院存在高编高靠倾向，涉及预估金额 286.4 万元。需要我展开研判吗？</div>
+        </div>
+        <div class="quick-actions">
+          <button data-prompt="研判康华医院异常">研判康华医院异常</button>
+          <button data-prompt="生成今日风险简报">生成今日风险简报</button>
+          <button data-prompt="分析DRG高靠分组">分析 DRG 高靠分组</button>
+        </div>
+      </div>
+      <div class="agent-tools"><span>可调用工具</span><div><i>规</i><i>图</i><i>算</i><i>文</i><small>+8</small></div></div>
+      <form class="chat-input" id="chatForm">
+        <textarea id="chatInput" rows="2" placeholder="向智盾提问，或下达监管任务…"></textarea>
+        <div><button type="button" title="添加附件">＋</button><span>Enter 发送</span><button type="submit" class="send">↑</button></div>
+      </form>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="case-modal">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="case-head"><span class="risk-badge high">高风险 · 94</span><h2>康华医院 DRG 高编高靠异常研判</h2><p>线索编号：CL-20260627-007 · 生成时间：2026-06-27 10:21</p></div>
+      <div class="evidence-flow">
+        <div class="evidence-card"><span>异常群组</span><b>FJ29</b><small>复杂性肠道手术</small></div><div class="flow-arrow">→</div>
+        <div class="evidence-card"><span>偏离基线</span><b class="danger">+217%</b><small>同级医院 P95</small></div><div class="flow-arrow">→</div>
+        <div class="evidence-card"><span>疑似病例</span><b>38 例</b><small>近 30 天</small></div><div class="flow-arrow">→</div>
+        <div class="evidence-card"><span>涉及金额</span><b>286.4 万</b><small>预估违规</small></div>
+      </div>
+      <div class="reasoning">
+        <h3><span class="spark">✦</span> 智能体研判结论</h3>
+        <p>该院 FJ29 组病例中，<b>31 例缺少支持主要诊断的关键检验或手术记录</b>；其中 14 名患者在 48 小时内完成低复杂度治疗后出院。结合编码员操作轨迹与同组费用结构，存在系统性高编高靠嫌疑。</p>
+        <div class="evidence-tags"><span>病案首页一致性校验</span><span>同级机构横向对标</span><span>诊疗路径偏离检测</span><span>人员关联图谱</span></div>
+      </div>
+      <div class="case-actions"><button class="secondary-button" id="modalCancel">暂存线索</button><button class="primary-button" id="createCase">生成核查任务</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><span>✓</span><div><b>任务已创建</b><small>已推送至案件处置台</small></div></div>
+  <script src="app.js"></script>
+</body>
+</html>

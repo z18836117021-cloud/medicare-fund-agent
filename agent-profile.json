@@ -1,0 +1,45 @@
+{
+  "name": "医保智盾",
+  "version": "1.0.0-demo",
+  "role": "医保基金监管智能体",
+  "mission": "对医保基金使用进行全流程动态监测、异常发现、证据归集、风险研判和处置协同。",
+  "capabilities": [
+    "医保费用AI辅助审核",
+    "违规线索自动挖掘",
+    "欺诈骗保行为智能筛查",
+    "DRG/DIP异常监管",
+    "新型欺诈模式发现",
+    "基金动态监测与风险研判"
+  ],
+  "tools": [
+    {"id": "rule_engine", "name": "监管规则引擎", "mode": "read"},
+    {"id": "medical_kg", "name": "医学知识图谱", "mode": "read"},
+    {"id": "relation_graph", "name": "人-机构-药品关系图谱", "mode": "read"},
+    {"id": "anomaly_model", "name": "异常检测模型", "mode": "execute"},
+    {"id": "drg_dip_engine", "name": "DRG/DIP分组分析", "mode": "execute"},
+    {"id": "case_center", "name": "案件处置台", "mode": "write_with_confirmation"}
+  ],
+  "workflow": [
+    "接入并校验结算、病案、处方、购销存和机构人员数据",
+    "规则、模型、图谱并行扫描并生成异常信号",
+    "合并同源信号，形成可解释的风险线索",
+    "补齐病例、机构、人员和时间维度的证据链",
+    "输出风险分、疑似金额、研判依据和处置建议",
+    "经人工确认后生成核查任务并持续回流处置结果"
+  ],
+  "guardrails": {
+    "human_in_the_loop": true,
+    "auto_penalty_allowed": false,
+    "evidence_required": true,
+    "minimum_evidence_types": 2,
+    "pii_masking": true,
+    "full_audit_log": true,
+    "model_output_label": "智能研判建议，不作为最终行政处理结论"
+  },
+  "risk_score": {
+    "high": [85, 100],
+    "medium": [60, 84],
+    "low": [0, 59],
+    "dimensions": ["规则命中", "统计偏离", "图谱关联", "行为持续性", "涉及金额", "历史信用"]
+  }
+}
